@@ -1,0 +1,27 @@
+{
+  "version": "2.0",
+  "routeKey": "$default",
+  "rawPath": "/loan-applications",
+  "rawQueryString": "",
+  "headers": { "content-type": "application/json", "host": "localhost" },
+  "requestContext": {
+    "accountId": "anonymous",
+    "apiId": "local",
+    "domainName": "localhost",
+    "domainPrefix": "local",
+    "http": {
+      "method": "POST",
+      "path": "/loan-applications",
+      "protocol": "HTTP/1.1",
+      "sourceIp": "127.0.0.1",
+      "userAgent": "demo"
+    },
+    "requestId": "local",
+    "routeKey": "$default",
+    "stage": "$default",
+    "time": "26/Dec/2026:00:00:00 +0000",
+    "timeEpoch": 1798243200000
+  },
+  "body": "{\"amount\": 10000, \"termMonths\": 12, \"monthlyIncome\": 6000, \"monthlyDebt\": 500}",
+  "isBase64Encoded": false
+}

@@ -1,0 +1,30 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: POC - a Spring Boot web server in a Lambda container image
+
+Parameters:
+  ImageUri: { Type: String }
+
+Resources:
+  LoanLogs:
+    Type: AWS::Logs::LogGroup
+    Properties: { RetentionInDays: 7 }
+
+  LoanFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      PackageType: Image
+      ImageUri: !Ref ImageUri
+      Architectures: [arm64]             # the same chip type as an Apple silicon Mac
+      MemorySize: 2048                   # more memory also gives more CPU, so Java starts faster
+      Timeout: 30
+      ReservedConcurrentExecutions: 10   # reserved for this function, and also its maximum
+      SnapStart: { ApplyOn: PublishedVersions }
+      AutoPublishAlias: live             # SnapStart works only on a published version
+      LoggingConfig: { LogGroup: !Ref LoanLogs }
+      FunctionUrlConfig:
+        AuthType: AWS_IAM                # only signed requests from this AWS account; not open to the internet
+
+Outputs:
+  FunctionName: { Value: !Ref LoanFunction }
+  LoanUrl: { Value: !GetAtt LoanFunctionUrl.FunctionUrl }

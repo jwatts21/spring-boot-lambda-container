@@ -1,0 +1,7 @@
+target/
+.remember/
+.idea/
+.DS_Store
+.env*
+# The design page is published at jeromewatts.com, so docs/ stays local.
+docs/
