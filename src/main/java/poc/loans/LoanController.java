@@ -2,6 +2,7 @@ package poc.loans;
 
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.DecimalMax;
+import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
@@ -16,10 +17,10 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 class LoanController {
   record LoanApplication(
-      @NotNull @Positive @DecimalMax("1000000") BigDecimal amount,
+      @NotNull @Positive @DecimalMax("1000000") @Digits(integer = 7, fraction = 2) BigDecimal amount,
       @NotNull @Min(6) @Max(360) Integer termMonths,
-      @NotNull @Positive @DecimalMax("1000000") BigDecimal monthlyIncome,
-      @NotNull @PositiveOrZero @DecimalMax("1000000") BigDecimal monthlyDebt) {}
+      @NotNull @Positive @DecimalMax("1000000") @Digits(integer = 7, fraction = 2) BigDecimal monthlyIncome,
+      @NotNull @PositiveOrZero @DecimalMax("1000000") @Digits(integer = 7, fraction = 2) BigDecimal monthlyDebt) {}
 
   record LoanResult(
       LoanPolicy.Decision decision,

@@ -30,7 +30,11 @@ class LoanControllerTest {
     "{}",
     "not json",
     "{\"amount\": -1, \"termMonths\": 12, \"monthlyIncome\": 6000, \"monthlyDebt\": 500}",
-    "{\"amount\": 10000, \"termMonths\": 12, \"monthlyIncome\": 0, \"monthlyDebt\": 500}"
+    "{\"amount\": 10000, \"termMonths\": 12, \"monthlyIncome\": 0, \"monthlyDebt\": 500}",
+    // A tiny number with a huge scale passes the range limits but is very slow to add.
+    "{\"amount\": 1e-100000000, \"termMonths\": 12, \"monthlyIncome\": 6000, \"monthlyDebt\": 500}",
+    "{\"amount\": 10000, \"termMonths\": 12, \"monthlyIncome\": 1e-100000000, \"monthlyDebt\": 500}",
+    "{\"amount\": 10000, \"termMonths\": 12, \"monthlyIncome\": 6000, \"monthlyDebt\": 1e-100000000}"
   })
   void rejectsABadApplication(String body) throws Exception {
     mvc.perform(post("/loan-applications").contentType(MediaType.APPLICATION_JSON).content(body))
